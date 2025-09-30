@@ -8,8 +8,9 @@ from kivy.uix.label import Label
 from kivy.uix.button import Button
 from kivy.uix.scrollview import ScrollView
 from kivy.uix.gridlayout import GridLayout
-from kivy.graphics import Color, Rectangle
-from .widgets import TransactionPopup
+from kivy.graphics import Color, Rectangle, RoundedRectangle
+from kivy.clock import Clock
+from .widgets import TransactionPopup, ErrorToast
 from ..core.models import Transaction
 from ..core.logic import add_transaction, calculate_total_amount
 
@@ -26,37 +27,103 @@ class MainScreen(Screen):
     def setup_ui(self):
         """Настройка пользовательского интерфейса."""
         # Основной контейнер
-        main_layout = BoxLayout(orientation='vertical', padding=10, spacing=10)
+        main_layout = BoxLayout(orientation='vertical', padding=20, spacing=20)
+        
+        # Добавляем фон
+        with main_layout.canvas.before:
+            Color(0.95, 0.95, 0.95, 1)  # Светло-серый фон
+            main_layout.rect = Rectangle(pos=main_layout.pos, size=main_layout.size)
+        main_layout.bind(pos=self.update_main_rect, size=self.update_main_rect)
         
         # Заголовок
-        title = Label(
-            text='Финансовый менеджер',
+        title_container = BoxLayout(
+            orientation='vertical',
             size_hint_y=None,
-            height=50,
-            font_size=24,
-            bold=True
+            height=80,
+            padding=[0, 10]
         )
-        main_layout.add_widget(title)
+        
+        # Фон для заголовка
+        with title_container.canvas.before:
+            Color(0.2, 0.4, 0.8, 1)  # Синий фон
+            title_container.rect = RoundedRectangle(
+                pos=title_container.pos,
+                size=title_container.size,
+                radius=[15]
+            )
+        title_container.bind(pos=self.update_title_rect, size=self.update_title_rect)
+        
+        title = Label(
+            text='$ Финансовый менеджер',
+            size_hint_y=None,
+            height=60,
+            font_size=28,
+            bold=True,
+            color=(1, 1, 1, 1)  # Белый текст
+        )
+        title_container.add_widget(title)
+        main_layout.add_widget(title_container)
         
         # Кнопка добавления транзакции
         add_button = Button(
-            text='Добавить транзакцию',
+            text='+ Добавить транзакцию',
             size_hint_y=None,
-            height=50,
-            font_size=16
+            height=70,
+            font_size=20,
+            bold=True,
+            color=(1, 1, 1, 1)  # Белый текст
         )
         add_button.bind(on_press=self.show_add_transaction_popup)
+        
+        # Стилизация кнопки
+        with add_button.canvas.before:
+            Color(0.0, 0.7, 0.3, 1)  # Зеленый цвет
+            add_button.rect = RoundedRectangle(
+                pos=add_button.pos,
+                size=add_button.size,
+                radius=[15]
+            )
+        add_button.bind(pos=self.update_button_rect, size=self.update_button_rect)
+        
         main_layout.add_widget(add_button)
         
         # Общий баланс
-        self.balance_label = Label(
-            text='Общий баланс: 0.00 ₽',
+        balance_container = BoxLayout(
+            orientation='vertical',
             size_hint_y=None,
-            height=40,
-            font_size=18,
-            bold=True
+            height=100,
+            padding=[25, 15]
         )
-        main_layout.add_widget(self.balance_label)
+        
+        # Фон для баланса
+        with balance_container.canvas.before:
+            Color(1, 1, 1, 1)  # Белый фон
+            balance_container.rect = RoundedRectangle(
+                pos=balance_container.pos,
+                size=balance_container.size,
+                radius=[20]
+            )
+        balance_container.bind(pos=self.update_balance_rect, size=self.update_balance_rect)
+        
+        # Тень для баланса
+        with balance_container.canvas.after:
+            Color(0.8, 0.8, 0.8, 0.3)
+            balance_container.shadow = RoundedRectangle(
+                pos=(balance_container.x + 2, balance_container.y - 2),
+                size=balance_container.size,
+                radius=[20]
+            )
+        
+        self.balance_label = Label(
+            text='Общий баланс: 0.00 тг',
+            size_hint_y=None,
+            height=50,
+            font_size=24,
+            bold=True,
+            color=(0.2, 0.2, 0.2, 1)  # Темно-серый текст
+        )
+        balance_container.add_widget(self.balance_label)
+        main_layout.add_widget(balance_container)
         
         # Список транзакций
         scroll = ScrollView()
@@ -70,6 +137,30 @@ class MainScreen(Screen):
         main_layout.add_widget(scroll)
         
         self.add_widget(main_layout)
+    
+    def update_main_rect(self, instance, value):
+        """Обновляет фон главного контейнера."""
+        if hasattr(instance, 'rect'):
+            instance.rect.pos = instance.pos
+            instance.rect.size = instance.size
+    
+    def update_title_rect(self, instance, value):
+        """Обновляет прямоугольник заголовка."""
+        if hasattr(instance, 'rect'):
+            instance.rect.pos = instance.pos
+            instance.rect.size = instance.size
+    
+    def update_button_rect(self, instance, value):
+        """Обновляет прямоугольник кнопки."""
+        if hasattr(instance, 'rect'):
+            instance.rect.pos = instance.pos
+            instance.rect.size = instance.size
+    
+    def update_balance_rect(self, instance, value):
+        """Обновляет прямоугольник баланса."""
+        if hasattr(instance, 'rect'):
+            instance.rect.pos = instance.pos
+            instance.rect.size = instance.size
     
     def show_add_transaction_popup(self, instance):
         """Показывает popup для добавления транзакции."""
@@ -108,57 +199,100 @@ class MainScreen(Screen):
     
     def create_transaction_widget(self, transaction: Transaction):
         """Создает виджет для отображения транзакции."""
-        layout = BoxLayout(
+        # Основной контейнер
+        main_container = BoxLayout(
+            orientation='vertical',
+            size_hint_y=None,
+            height=80,
+            padding=[20, 15],
+            spacing=8
+        )
+        
+        # Фон для транзакции
+        with main_container.canvas.before:
+            Color(1, 1, 1, 1)  # Белый фон
+            main_container.rect = RoundedRectangle(
+                pos=main_container.pos,
+                size=main_container.size,
+                radius=[15]
+            )
+        main_container.bind(pos=self.update_transaction_rect, size=self.update_transaction_rect)
+        
+        # Тень для транзакции
+        with main_container.canvas.after:
+            Color(0.7, 0.7, 0.7, 0.2)
+            main_container.shadow = RoundedRectangle(
+                pos=(main_container.x + 1, main_container.y - 1),
+                size=main_container.size,
+                radius=[15]
+            )
+        
+        # Верхняя строка: тип и сумма
+        top_row = BoxLayout(
             orientation='horizontal',
             size_hint_y=None,
-            height=40,
-            spacing=10
+            height=35,
+            spacing=15
         )
         
         # Тип транзакции
-        type_text = 'Доход' if transaction.type == 'income' else 'Расход'
-        type_color = (0, 0.8, 0, 1) if transaction.type == 'income' else (0.8, 0, 0, 1)
+        type_text = '+ Доход' if transaction.type == 'income' else '- Расход'
+        type_color = (0, 0.6, 0, 1) if transaction.type == 'income' else (0.8, 0.2, 0.2, 1)
         
         type_label = Label(
             text=type_text,
-            size_hint_x=0.2,
+            size_hint_x=0.4,
             color=type_color,
-            bold=True
+            bold=True,
+            font_size=18
         )
         
         # Сумма
-        amount_text = f"{transaction.amount:.2f} ₽"
+        amount_text = f"{transaction.amount:.2f} тг"
         amount_label = Label(
             text=amount_text,
-            size_hint_x=0.3,
+            size_hint_x=0.6,
             color=type_color,
-            bold=True
+            bold=True,
+            font_size=20,
+            halign='right'
         )
         
-        # Категория
+        top_row.add_widget(type_label)
+        top_row.add_widget(amount_label)
+        
+        # Нижняя строка: категория
         category_label = Label(
-            text=transaction.category,
-            size_hint_x=0.5,
+            text=f'• {transaction.category}',
+            size_hint_y=None,
+            height=30,
             text_size=(None, None),
-            halign='left'
+            halign='left',
+            color=(0.4, 0.4, 0.4, 1),
+            font_size=16
         )
         
-        layout.add_widget(type_label)
-        layout.add_widget(amount_label)
-        layout.add_widget(category_label)
+        main_container.add_widget(top_row)
+        main_container.add_widget(category_label)
         
-        return layout
+        return main_container
+    
+    def update_transaction_rect(self, instance, value):
+        """Обновляет прямоугольник транзакции."""
+        if hasattr(instance, 'rect'):
+            instance.rect.pos = instance.pos
+            instance.rect.size = instance.size
     
     def update_balance_display(self):
         """Обновляет отображение общего баланса."""
         total = calculate_total_amount(self.transactions)
-        self.balance_label.text = f'Общий баланс: {total:.2f} ₽'
+        self.balance_label.text = f'Общий баланс: {total:.2f} тг'
         
         # Цвет баланса
         if total > 0:
-            self.balance_label.color = (0, 0.8, 0, 1)  # Зеленый
+            self.balance_label.color = (0, 0.6, 0, 1)  # Зеленый
         elif total < 0:
-            self.balance_label.color = (0.8, 0, 0, 1)  # Красный
+            self.balance_label.color = (0.8, 0.2, 0.2, 1)  # Красный
         else:
-            self.balance_label.color = (0.5, 0.5, 0.5, 1)  # Серый
+            self.balance_label.color = (0.2, 0.2, 0.2, 1)  # Темно-серый
 
