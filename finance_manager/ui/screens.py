@@ -10,9 +10,13 @@ from kivy.uix.scrollview import ScrollView
 from kivy.uix.gridlayout import GridLayout
 from kivy.graphics import Color, Rectangle, RoundedRectangle
 from kivy.clock import Clock
-from .widgets import TransactionPopup, ErrorToast
-from ..core.models import Transaction
-from ..core.logic import add_transaction, calculate_total_amount
+from .widgets import TransactionPopup, ErrorToast, FilterPopup, ReportPopup
+from ..core.models import Transaction, Category
+from ..core.logic import (
+    add_transaction, calculate_total_amount, 
+    by_category, by_date_range, by_amount_range,
+    flatten_categories, sum_expenses_recursive
+)
 
 
 class MainScreen(Screen):
@@ -21,8 +25,41 @@ class MainScreen(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.transactions = ()  # Иммутабельный список транзакций
+        self.categories = ()  # Иммутабельный список категорий
         self.next_id = 1
+        self.setup_test_data()
         self.setup_ui()
+    
+    def setup_test_data(self):
+        """Настройка тестовых данных для демонстрации."""
+        # Создаем иерархию категорий
+        self.categories = (
+            Category('food', 'Питание', None, 'expense'),
+            Category('transport', 'Транспорт', None, 'expense'),
+            Category('entertainment', 'Досуг', None, 'expense'),
+            Category('groceries', 'Продукты', 'food', 'expense'),
+            Category('restaurants', 'Рестораны', 'food', 'expense'),
+            Category('public_transport', 'Общественный транспорт', 'transport', 'expense'),
+            Category('taxi', 'Такси', 'transport', 'expense'),
+            Category('movies', 'Кино', 'entertainment', 'expense'),
+            Category('games', 'Игры', 'entertainment', 'expense'),
+            Category('salary', 'Зарплата', None, 'income'),
+            Category('bonus', 'Премия', None, 'income'),
+        )
+        
+        # Создаем тестовые транзакции
+        self.transactions = (
+            Transaction(1, 'income', 100000.0, 'salary', '2024-01-15'),
+            Transaction(2, 'expense', 15000.0, 'groceries', '2024-01-16'),
+            Transaction(3, 'expense', 5000.0, 'restaurants', '2024-01-17'),
+            Transaction(4, 'expense', 2000.0, 'public_transport', '2024-01-18'),
+            Transaction(5, 'expense', 3000.0, 'taxi', '2024-01-19'),
+            Transaction(6, 'expense', 8000.0, 'movies', '2024-01-20'),
+            Transaction(7, 'expense', 12000.0, 'games', '2024-01-21'),
+            Transaction(8, 'income', 5000.0, 'bonus', '2024-01-22'),
+            Transaction(9, 'expense', 25000.0, 'groceries', '2024-01-23'),
+            Transaction(10, 'expense', 15000.0, 'restaurants', '2024-01-24'),
+        )
     
     def setup_ui(self):
         """Настройка пользовательского интерфейса."""
@@ -86,6 +123,60 @@ class MainScreen(Screen):
         add_button.bind(pos=self.update_button_rect, size=self.update_button_rect)
         
         main_layout.add_widget(add_button)
+        
+        # Кнопки фильтров и отчётов
+        filter_buttons_layout = BoxLayout(
+            orientation='horizontal',
+            size_hint_y=None,
+            height=60,
+            spacing=10
+        )
+        
+        # Кнопка фильтров
+        filter_button = Button(
+            text='Фильтры',
+            size_hint_x=0.5,
+            height=60,
+            font_size=16,
+            bold=True,
+            color=(1, 1, 1, 1)
+        )
+        filter_button.bind(on_press=self.show_filter_popup)
+        
+        # Стилизация кнопки фильтров
+        with filter_button.canvas.before:
+            Color(0.8, 0.4, 0.0, 1)  # Оранжевый цвет
+            filter_button.rect = RoundedRectangle(
+                pos=filter_button.pos,
+                size=filter_button.size,
+                radius=[15]
+            )
+        filter_button.bind(pos=self.update_filter_button_rect, size=self.update_filter_button_rect)
+        
+        # Кнопка отчётов
+        report_button = Button(
+            text='Отчёты',
+            size_hint_x=0.5,
+            height=60,
+            font_size=16,
+            bold=True,
+            color=(1, 1, 1, 1)
+        )
+        report_button.bind(on_press=self.show_report_popup)
+        
+        # Стилизация кнопки отчётов
+        with report_button.canvas.before:
+            Color(0.6, 0.2, 0.8, 1)  # Фиолетовый цвет
+            report_button.rect = RoundedRectangle(
+                pos=report_button.pos,
+                size=report_button.size,
+                radius=[15]
+            )
+        report_button.bind(pos=self.update_report_button_rect, size=self.update_report_button_rect)
+        
+        filter_buttons_layout.add_widget(filter_button)
+        filter_buttons_layout.add_widget(report_button)
+        main_layout.add_widget(filter_buttons_layout)
         
         # Общий баланс
         balance_container = BoxLayout(
@@ -176,7 +267,8 @@ class MainScreen(Screen):
                 id=self.next_id,
                 type=popup.transaction_data['type'],
                 amount=popup.transaction_data['amount'],
-                category=popup.transaction_data['category']
+                category=popup.transaction_data['category'],
+                date=popup.transaction_data['date']
             )
             
             # Добавляем транзакцию (иммутабельно)
@@ -192,8 +284,11 @@ class MainScreen(Screen):
         # Очищаем текущий список
         self.transactions_layout.clear_widgets()
         
+        # Получаем транзакции для отображения (с учётом фильтров)
+        display_transactions = self.get_display_transactions()
+        
         # Добавляем транзакции в обратном порядке (новые сверху)
-        for transaction in reversed(self.transactions):
+        for transaction in reversed(display_transactions):
             transaction_widget = self.create_transaction_widget(transaction)
             self.transactions_layout.add_widget(transaction_widget)
     
@@ -261,24 +356,54 @@ class MainScreen(Screen):
         top_row.add_widget(type_label)
         top_row.add_widget(amount_label)
         
-        # Нижняя строка: категория
-        category_label = Label(
-            text=f'• {transaction.category}',
+        # Нижняя строка: категория и дата
+        bottom_row = BoxLayout(
+            orientation='horizontal',
             size_hint_y=None,
             height=30,
+            spacing=15
+        )
+        
+        category_label = Label(
+            text=f'• {transaction.category}',
+            size_hint_x=0.7,
             text_size=(None, None),
             halign='left',
             color=(0.4, 0.4, 0.4, 1),
             font_size=16
         )
         
+        date_label = Label(
+            text=transaction.date,
+            size_hint_x=0.3,
+            text_size=(None, None),
+            halign='right',
+            color=(0.6, 0.6, 0.6, 1),
+            font_size=14
+        )
+        
+        bottom_row.add_widget(category_label)
+        bottom_row.add_widget(date_label)
+        
         main_container.add_widget(top_row)
-        main_container.add_widget(category_label)
+        main_container.add_widget(bottom_row)
         
         return main_container
     
     def update_transaction_rect(self, instance, value):
         """Обновляет прямоугольник транзакции."""
+        if hasattr(instance, 'rect'):
+            instance.rect.pos = instance.pos
+            instance.rect.size = instance.size
+    
+    def update_filter_button_rect(self, instance, value):
+        """Обновляет прямоугольник кнопки фильтров."""
+        if hasattr(instance, 'rect'):
+            instance.rect.pos = instance.pos
+            instance.rect.size = instance.size
+    
+    def update_report_button_rect(self, instance, value):
+        """Обновляет прямоугольник кнопки отчётов."""
         if hasattr(instance, 'rect'):
             instance.rect.pos = instance.pos
             instance.rect.size = instance.size
@@ -295,4 +420,28 @@ class MainScreen(Screen):
             self.balance_label.color = (0.8, 0.2, 0.2, 1)  # Красный
         else:
             self.balance_label.color = (0.2, 0.2, 0.2, 1)  # Темно-серый
+    
+    def show_filter_popup(self, instance):
+        """Показывает popup для фильтрации транзакций."""
+        popup = FilterPopup(self.transactions, self.categories)
+        popup.bind(on_dismiss=self.on_filter_applied)
+        popup.open()
+    
+    def show_report_popup(self, instance):
+        """Показывает popup с отчётами по иерархии категорий."""
+        popup = ReportPopup(self.transactions, self.categories)
+        popup.open()
+    
+    def on_filter_applied(self, popup):
+        """Обрабатывает применение фильтров."""
+        if popup.filtered_transactions is not None:
+            # Временно сохраняем отфильтрованные транзакции
+            self.filtered_transactions = popup.filtered_transactions
+            self.update_transactions_display()
+    
+    def get_display_transactions(self):
+        """Возвращает транзакции для отображения (с учётом фильтров)."""
+        if hasattr(self, 'filtered_transactions'):
+            return self.filtered_transactions
+        return self.transactions
 
