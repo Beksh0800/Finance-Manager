@@ -1,0 +1,227 @@
+{
+  "accounts": [
+    {
+      "id": "acc1",
+      "name": "Основной счёт",
+      "balance": 150000000,
+      "currency": "KZT"
+    },
+    {
+      "id": "acc2",
+      "name": "Сберегательный",
+      "balance": 75000000,
+      "currency": "KZT"
+    },
+    {
+      "id": "acc3",
+      "name": "Карта Kaspi",
+      "balance": 25000000,
+      "currency": "KZT"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat_food",
+      "name": "Питание",
+      "parent_id": null,
+      "type": "expense"
+    },
+    {
+      "id": "cat_food_rest",
+      "name": "Рестораны",
+      "parent_id": "cat_food",
+      "type": "expense"
+    },
+    {
+      "id": "cat_food_groceries",
+      "name": "Продукты",
+      "parent_id": "cat_food",
+      "type": "expense"
+    },
+    {
+      "id": "cat_transport",
+      "name": "Транспорт",
+      "parent_id": null,
+      "type": "expense"
+    },
+    {
+      "id": "cat_transport_taxi",
+      "name": "Такси",
+      "parent_id": "cat_transport",
+      "type": "expense"
+    },
+    {
+      "id": "cat_transport_fuel",
+      "name": "Топливо",
+      "parent_id": "cat_transport",
+      "type": "expense"
+    },
+    {
+      "id": "cat_leisure",
+      "name": "Досуг",
+      "parent_id": null,
+      "type": "expense"
+    },
+    {
+      "id": "cat_leisure_cinema",
+      "name": "Кино",
+      "parent_id": "cat_leisure",
+      "type": "expense"
+    },
+    {
+      "id": "cat_leisure_sports",
+      "name": "Спорт",
+      "parent_id": "cat_leisure",
+      "type": "expense"
+    },
+    {
+      "id": "cat_utilities",
+      "name": "Коммунальные услуги",
+      "parent_id": null,
+      "type": "expense"
+    },
+    {
+      "id": "cat_shopping",
+      "name": "Покупки",
+      "parent_id": null,
+      "type": "expense"
+    },
+    {
+      "id": "cat_income_salary",
+      "name": "Зарплата",
+      "parent_id": null,
+      "type": "income"
+    },
+    {
+      "id": "cat_income_freelance",
+      "name": "Фриланс",
+      "parent_id": null,
+      "type": "income"
+    }
+  ],
+  "transactions": [
+    {"id": "t1", "account_id": "acc1", "cat_id": "cat_income_salary", "amount": 50000000, "ts": "2025-01-05T09:00:00", "note": "Зарплата январь"},
+    {"id": "t2", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1500000, "ts": "2025-01-06T18:30:00", "note": "Продукты Магнум"},
+    {"id": "t3", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -250000, "ts": "2025-01-07T08:15:00", "note": "Такси на работу"},
+    {"id": "t4", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -800000, "ts": "2025-01-07T20:00:00", "note": "Ужин в ресторане"},
+    {"id": "t5", "account_id": "acc1", "cat_id": "cat_utilities", "amount": -2500000, "ts": "2025-01-08T10:00:00", "note": "Коммуналка"},
+    {"id": "t6", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1200000, "ts": "2025-01-09T19:00:00", "note": "Продукты"},
+    {"id": "t7", "account_id": "acc1", "cat_id": "cat_transport_fuel", "amount": -1800000, "ts": "2025-01-10T07:30:00", "note": "Бензин"},
+    {"id": "t8", "account_id": "acc1", "cat_id": "cat_leisure_cinema", "amount": -400000, "ts": "2025-01-11T19:00:00", "note": "Кино"},
+    {"id": "t9", "account_id": "acc1", "cat_id": "cat_shopping", "amount": -3500000, "ts": "2025-01-12T14:00:00", "note": "Одежда"},
+    {"id": "t10", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -600000, "ts": "2025-01-13T21:00:00", "note": "Ресторан"},
+    {"id": "t11", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -300000, "ts": "2025-01-14T08:00:00", "note": "Такси"},
+    {"id": "t12", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1400000, "ts": "2025-01-15T18:00:00", "note": "Продукты"},
+    {"id": "t13", "account_id": "acc1", "cat_id": "cat_leisure_sports", "amount": -500000, "ts": "2025-01-16T07:00:00", "note": "Тренажёрный зал"},
+    {"id": "t14", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -900000, "ts": "2025-01-17T20:30:00", "note": "Ресторан"},
+    {"id": "t15", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -200000, "ts": "2025-01-18T09:00:00", "note": "Такси"},
+    {"id": "t16", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1300000, "ts": "2025-01-19T17:00:00", "note": "Продукты"},
+    {"id": "t17", "account_id": "acc1", "cat_id": "cat_shopping", "amount": -2500000, "ts": "2025-01-20T15:00:00", "note": "Электроника"},
+    {"id": "t18", "account_id": "acc2", "cat_id": "cat_income_freelance", "amount": 15000000, "ts": "2025-01-21T10:00:00", "note": "Фриланс проект"},
+    {"id": "t19", "account_id": "acc1", "cat_id": "cat_transport_fuel", "amount": -1900000, "ts": "2025-01-22T07:00:00", "note": "Бензин"},
+    {"id": "t20", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -750000, "ts": "2025-01-23T19:00:00", "note": "Ресторан"},
+    {"id": "t21", "account_id": "acc1", "cat_id": "cat_leisure_cinema", "amount": -500000, "ts": "2025-01-24T18:00:00", "note": "Кино"},
+    {"id": "t22", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1600000, "ts": "2025-01-25T16:00:00", "note": "Продукты"},
+    {"id": "t23", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -280000, "ts": "2025-01-26T08:30:00", "note": "Такси"},
+    {"id": "t24", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1100000, "ts": "2025-01-27T18:30:00", "note": "Продукты"},
+    {"id": "t25", "account_id": "acc1", "cat_id": "cat_shopping", "amount": -4000000, "ts": "2025-01-28T13:00:00", "note": "Техника"},
+    {"id": "t26", "account_id": "acc1", "cat_id": "cat_income_salary", "amount": 50000000, "ts": "2025-02-05T09:00:00", "note": "Зарплата февраль"},
+    {"id": "t27", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1450000, "ts": "2025-02-06T18:00:00", "note": "Продукты"},
+    {"id": "t28", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -220000, "ts": "2025-02-07T08:00:00", "note": "Такси"},
+    {"id": "t29", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -850000, "ts": "2025-02-08T20:00:00", "note": "Ресторан"},
+    {"id": "t30", "account_id": "acc1", "cat_id": "cat_utilities", "amount": -2400000, "ts": "2025-02-09T10:00:00", "note": "Коммуналка"},
+    {"id": "t31", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1350000, "ts": "2025-02-10T19:00:00", "note": "Продукты"},
+    {"id": "t32", "account_id": "acc1", "cat_id": "cat_transport_fuel", "amount": -2000000, "ts": "2025-02-11T07:30:00", "note": "Бензин"},
+    {"id": "t33", "account_id": "acc1", "cat_id": "cat_leisure_cinema", "amount": -450000, "ts": "2025-02-12T19:30:00", "note": "Кино"},
+    {"id": "t34", "account_id": "acc1", "cat_id": "cat_shopping", "amount": -3200000, "ts": "2025-02-13T14:30:00", "note": "Одежда"},
+    {"id": "t35", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -700000, "ts": "2025-02-14T21:00:00", "note": "День влюблённых"},
+    {"id": "t36", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -310000, "ts": "2025-02-15T08:15:00", "note": "Такси"},
+    {"id": "t37", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1500000, "ts": "2025-02-16T18:00:00", "note": "Продукты"},
+    {"id": "t38", "account_id": "acc1", "cat_id": "cat_leisure_sports", "amount": -550000, "ts": "2025-02-17T07:00:00", "note": "Спортзал"},
+    {"id": "t39", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -950000, "ts": "2025-02-18T20:30:00", "note": "Ресторан"},
+    {"id": "t40", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -190000, "ts": "2025-02-19T09:00:00", "note": "Такси"},
+    {"id": "t41", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1250000, "ts": "2025-02-20T17:00:00", "note": "Продукты"},
+    {"id": "t42", "account_id": "acc1", "cat_id": "cat_shopping", "amount": -2800000, "ts": "2025-02-21T15:30:00", "note": "Обувь"},
+    {"id": "t43", "account_id": "acc2", "cat_id": "cat_income_freelance", "amount": 20000000, "ts": "2025-02-22T11:00:00", "note": "Фриланс"},
+    {"id": "t44", "account_id": "acc1", "cat_id": "cat_transport_fuel", "amount": -1850000, "ts": "2025-02-23T07:00:00", "note": "Бензин"},
+    {"id": "t45", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -800000, "ts": "2025-02-24T19:30:00", "note": "Ресторан"},
+    {"id": "t46", "account_id": "acc1", "cat_id": "cat_leisure_cinema", "amount": -480000, "ts": "2025-02-25T18:00:00", "note": "Кино"},
+    {"id": "t47", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1550000, "ts": "2025-02-26T16:30:00", "note": "Продукты"},
+    {"id": "t48", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -270000, "ts": "2025-02-27T08:30:00", "note": "Такси"},
+    {"id": "t49", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1150000, "ts": "2025-02-28T18:30:00", "note": "Продукты"},
+    {"id": "t50", "account_id": "acc1", "cat_id": "cat_income_salary", "amount": 50000000, "ts": "2025-03-05T09:00:00", "note": "Зарплата март"},
+    {"id": "t51", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1400000, "ts": "2025-03-06T18:00:00", "note": "Продукты"},
+    {"id": "t52", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -240000, "ts": "2025-03-07T08:00:00", "note": "Такси"},
+    {"id": "t53", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -900000, "ts": "2025-03-08T20:00:00", "note": "8 марта"},
+    {"id": "t54", "account_id": "acc1", "cat_id": "cat_utilities", "amount": -2550000, "ts": "2025-03-09T10:00:00", "note": "Коммуналка"},
+    {"id": "t55", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1300000, "ts": "2025-03-10T19:00:00", "note": "Продукты"},
+    {"id": "t56", "account_id": "acc1", "cat_id": "cat_transport_fuel", "amount": -1950000, "ts": "2025-03-11T07:30:00", "note": "Бензин"},
+    {"id": "t57", "account_id": "acc1", "cat_id": "cat_leisure_cinema", "amount": -420000, "ts": "2025-03-12T19:00:00", "note": "Кино"},
+    {"id": "t58", "account_id": "acc1", "cat_id": "cat_shopping", "amount": -3700000, "ts": "2025-03-13T14:00:00", "note": "Подарки"},
+    {"id": "t59", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -650000, "ts": "2025-03-14T21:00:00", "note": "Ресторан"},
+    {"id": "t60", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -290000, "ts": "2025-03-15T08:15:00", "note": "Такси"},
+    {"id": "t61", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1480000, "ts": "2025-03-16T18:00:00", "note": "Продукты"},
+    {"id": "t62", "account_id": "acc1", "cat_id": "cat_leisure_sports", "amount": -520000, "ts": "2025-03-17T07:00:00", "note": "Спортзал"},
+    {"id": "t63", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -870000, "ts": "2025-03-18T20:30:00", "note": "Ресторан"},
+    {"id": "t64", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -210000, "ts": "2025-03-19T09:00:00", "note": "Такси"},
+    {"id": "t65", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1320000, "ts": "2025-03-20T17:00:00", "note": "Продукты"},
+    {"id": "t66", "account_id": "acc1", "cat_id": "cat_shopping", "amount": -2900000, "ts": "2025-03-21T15:00:00", "note": "Техника"},
+    {"id": "t67", "account_id": "acc2", "cat_id": "cat_income_freelance", "amount": 18000000, "ts": "2025-03-22T10:30:00", "note": "Фриланс"},
+    {"id": "t68", "account_id": "acc1", "cat_id": "cat_transport_fuel", "amount": -2100000, "ts": "2025-03-23T07:00:00", "note": "Бензин"},
+    {"id": "t69", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -780000, "ts": "2025-03-24T19:00:00", "note": "Ресторан"},
+    {"id": "t70", "account_id": "acc1", "cat_id": "cat_leisure_cinema", "amount": -510000, "ts": "2025-03-25T18:00:00", "note": "Кино"},
+    {"id": "t71", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1620000, "ts": "2025-03-26T16:00:00", "note": "Продукты"},
+    {"id": "t72", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -260000, "ts": "2025-03-27T08:30:00", "note": "Такси"},
+    {"id": "t73", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1180000, "ts": "2025-03-28T18:30:00", "note": "Продукты"},
+    {"id": "t74", "account_id": "acc1", "cat_id": "cat_shopping", "amount": -4200000, "ts": "2025-03-29T13:00:00", "note": "Мебель"},
+    {"id": "t75", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -920000, "ts": "2025-03-30T20:00:00", "note": "Ресторан"},
+    {"id": "t76", "account_id": "acc1", "cat_id": "cat_income_salary", "amount": 50000000, "ts": "2025-04-05T09:00:00", "note": "Зарплата апрель"},
+    {"id": "t77", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1520000, "ts": "2025-04-06T18:00:00", "note": "Продукты"},
+    {"id": "t78", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -230000, "ts": "2025-04-07T08:00:00", "note": "Такси"},
+    {"id": "t79", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -810000, "ts": "2025-04-08T20:00:00", "note": "Ресторан"},
+    {"id": "t80", "account_id": "acc1", "cat_id": "cat_utilities", "amount": -2450000, "ts": "2025-04-09T10:00:00", "note": "Коммуналка"},
+    {"id": "t81", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1380000, "ts": "2025-04-10T19:00:00", "note": "Продукты"},
+    {"id": "t82", "account_id": "acc1", "cat_id": "cat_transport_fuel", "amount": -1880000, "ts": "2025-04-11T07:30:00", "note": "Бензин"},
+    {"id": "t83", "account_id": "acc1", "cat_id": "cat_leisure_cinema", "amount": -440000, "ts": "2025-04-12T19:00:00", "note": "Кино"},
+    {"id": "t84", "account_id": "acc1", "cat_id": "cat_shopping", "amount": -3400000, "ts": "2025-04-13T14:00:00", "note": "Одежда"},
+    {"id": "t85", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -680000, "ts": "2025-04-14T21:00:00", "note": "Ресторан"},
+    {"id": "t86", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -320000, "ts": "2025-04-15T08:15:00", "note": "Такси"},
+    {"id": "t87", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1420000, "ts": "2025-04-16T18:00:00", "note": "Продукты"},
+    {"id": "t88", "account_id": "acc1", "cat_id": "cat_leisure_sports", "amount": -540000, "ts": "2025-04-17T07:00:00", "note": "Спортзал"},
+    {"id": "t89", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -890000, "ts": "2025-04-18T20:30:00", "note": "Ресторан"},
+    {"id": "t90", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -180000, "ts": "2025-04-19T09:00:00", "note": "Такси"},
+    {"id": "t91", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1290000, "ts": "2025-04-20T17:00:00", "note": "Продукты"},
+    {"id": "t92", "account_id": "acc1", "cat_id": "cat_shopping", "amount": -2600000, "ts": "2025-04-21T15:00:00", "note": "Гаджеты"},
+    {"id": "t93", "account_id": "acc2", "cat_id": "cat_income_freelance", "amount": 22000000, "ts": "2025-04-22T10:00:00", "note": "Фриланс проект"},
+    {"id": "t94", "account_id": "acc1", "cat_id": "cat_transport_fuel", "amount": -1920000, "ts": "2025-04-23T07:00:00", "note": "Бензин"},
+    {"id": "t95", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -760000, "ts": "2025-04-24T19:00:00", "note": "Ресторан"},
+    {"id": "t96", "account_id": "acc1", "cat_id": "cat_leisure_cinema", "amount": -490000, "ts": "2025-04-25T18:00:00", "note": "Кино"},
+    {"id": "t97", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1560000, "ts": "2025-04-26T16:00:00", "note": "Продукты"},
+    {"id": "t98", "account_id": "acc1", "cat_id": "cat_transport_taxi", "amount": -250000, "ts": "2025-04-27T08:30:00", "note": "Такси"},
+    {"id": "t99", "account_id": "acc1", "cat_id": "cat_food_groceries", "amount": -1130000, "ts": "2025-04-28T18:30:00", "note": "Продукты"},
+    {"id": "t100", "account_id": "acc1", "cat_id": "cat_shopping", "amount": -3900000, "ts": "2025-04-29T13:00:00", "note": "Бытовая техника"},
+    {"id": "t101", "account_id": "acc1", "cat_id": "cat_food_rest", "amount": -850000, "ts": "2025-04-30T20:00:00", "note": "Ресторан"}
+  ],
+  "budgets": [
+    {
+      "id": "bud1",
+      "cat_id": "cat_food",
+      "limit": 20000000,
+      "period": "month"
+    },
+    {
+      "id": "bud2",
+      "cat_id": "cat_transport",
+      "limit": 8000000,
+      "period": "month"
+    },
+    {
+      "id": "bud3",
+      "cat_id": "cat_leisure",
+      "limit": 5000000,
+      "period": "month"
+    }
+  ]
+}
+
+
